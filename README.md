@@ -1,6 +1,6 @@
 # Limit & Threshold Monitor
 
-[![Tests](https://github.com/<YOUR_USERNAME>/limit-threshold-monitor/actions/workflows/tests.yml/badge.svg)](https://github.com/<aryank52005-coder>/limit-threshold-monitor/actions/workflows/tests.yml)
+[![Tests](https://github.com/aryank52005-coder/limit-threshold-monitor/actions/workflows/tests.yml/badge.svg)](https://github.com/aryank52005-coder/limit-threshold-monitor/actions/workflows/tests.yml)
 
 A Python risk-reporting pipeline that monitors daily counterparty exposures against approved limits, runs data quality controls, tracks day-over-day movement, and exports audit-ready CSV, JSON, and Excel escalation reports.
 
@@ -23,7 +23,7 @@ In banking Market and Credit Risk teams, trading desks must stay within approved
 - **Day-over-Day Movement Analysis:** Computes dollar change, percentage change, and a `worsening / improving / stable` trend flag (`±2%` stable band).
 - **Escalation Comments & Streaks:** Auto-generates plain-English escalation notes and counts consecutive days in warning or breach.
 - **Formatted Excel & Audit Exports:** Produces `output/risk_report.xlsx` (4 styled tabs with RAG fills), CSV reports, `output/run_log.txt`, and `output/run_summary.json`.
-- **CLI & CI Ready:** Supports `--date`, `--config`, and `--output-dir` flags and runs 11 `pytest` tests via GitHub Actions.
+- **CLI, Dashboard & CI Ready:** Supports `--date`, `--config`, and `--output-dir` flags, includes an interactive Streamlit dashboard (`dashboard.py`), and runs `pytest` via GitHub Actions.
 
 ---
 
@@ -48,8 +48,9 @@ limit-threshold-monitor/
 │   └── test_monitor.py             # 11 pytest unit and integration tests
 ├── .gitignore
 ├── config.json                     # Thresholds, desk overrides, movement rules, paths
+├── dashboard.py                    # Interactive Streamlit dashboard UI
 ├── README.md
-└── requirements.txt                # pandas, openpyxl, pytest
+└── requirements.txt                # pandas, openpyxl, pytest, streamlit
 ```
 
 *(Running the script creates an `output/` directory locally, which is gitignored.)*
@@ -64,6 +65,14 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python src/monitor.py
 ```
+
+### Launch the Interactive Dashboard
+
+```bash
+streamlit run dashboard.py
+```
+
+Opens at `http://localhost:8501` with sidebar filters (Business Date, Desk, RAG Status), KPI cards, utilization charts, color-coded Escalation & Full Report tables, Data Quality & Audit tabs, a one-click **Re-run Monitor Pipeline** button, and an Excel download button. *(You can also deploy `dashboard.py` for free on [Streamlit Community Cloud](https://share.streamlit.io).)*
 
 *(Optional)* Regenerate synthetic inputs first with `python src/generate_sample_data.py`.
 

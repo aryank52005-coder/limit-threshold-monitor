@@ -266,3 +266,17 @@ def test_cli_end_to_end_with_date_and_output_dir(tmp_path: Path):
     summary = json.loads((out_dir / "run_summary.json").read_text(encoding="utf-8"))
     assert summary["report_date"] == "2026-12-02"
     assert summary["status_counts"]["Red"] == 1
+
+
+def test_streamlit_dashboard_renders_without_error():
+    """Streamlit dashboard should render KPI metrics cleanly without runtime exceptions."""
+    from streamlit.testing.v1 import AppTest
+
+    dashboard_path = Path(__file__).resolve().parent.parent / "dashboard.py"
+    app = AppTest.from_file(str(dashboard_path)).run(timeout=20)
+
+    assert not app.exception
+    metric_labels = [m.label for m in app.metric]
+    assert "Rows in View" in metric_labels
+    assert "🔴 Red Breaches" in metric_labels
+
