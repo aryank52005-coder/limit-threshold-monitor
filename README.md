@@ -1,6 +1,6 @@
 # Limit & Threshold Monitor
 
-[![Tests](https://github.com/<YOUR_USERNAME>/limit-threshold-monitor/actions/workflows/tests.yml/badge.svg)](https://github.com/<YOUR_USERNAME>/limit-threshold-monitor/actions/workflows/tests.yml)
+[![Tests](https://github.com/<YOUR_USERNAME>/limit-threshold-monitor/actions/workflows/tests.yml/badge.svg)](https://github.com/<aryank52005-coder>/limit-threshold-monitor/actions/workflows/tests.yml)
 
 A Python risk-reporting pipeline that monitors daily counterparty exposures against approved limits, runs data quality controls, tracks day-over-day movement, and exports audit-ready CSV, JSON, and Excel escalation reports.
 
