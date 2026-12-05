@@ -1,0 +1,22 @@
+{
+  "default_thresholds": {
+    "amber": 80.0,
+    "red": 100.0
+  },
+  "desk_thresholds": {
+    "FX": {
+      "amber": 85.0,
+      "red": 100.0
+    }
+  },
+  "movement_settings": {
+    "stable_band_pct": 2.0,
+    "unusual_jump_pct": 50.0
+  },
+  "paths": {
+    "exposures_file": "data/exposures.csv",
+    "limits_file": "data/limits.csv",
+    "output_dir": "output"
+  },
+  "report_date": null
+}
