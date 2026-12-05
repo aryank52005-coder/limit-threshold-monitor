@@ -1,0 +1,5 @@
+check_name,severity,date,desk,counterparty,details
+missing_value,ERROR,2026-12-02,Rates,Nordic Pension,Exposure row has missing value(s): exposure_amount=nan.
+unmapped_counterparty,ERROR,2026-12-03,FX,Unmapped Trading LLC,"No matching limit found for (FX, Unmapped Trading LLC); exposure=3250000.0."
+missing_date_gap,WARNING,2026-12-02,Rates,Nordic Pension,Missing valid exposure record on 2026-12-02 in 5-day series.
+unusual_movement,WARNING,2026-12-04,Equities,Summit Quant,"Unusual day-over-day movement of +77.34% (+2,884,128.79); flagged for analyst review."
